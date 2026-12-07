@@ -8,6 +8,7 @@ const jwt = require("jsonwebtoken");
 
 const auth = require("../middleware/auth");
 
+
 // REGISZTRÁCIÓ
 router.post("/register", (req, res) => {
     const { name, email, password, confirmPassword } = req.body;

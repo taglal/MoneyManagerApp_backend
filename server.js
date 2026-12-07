@@ -1,8 +1,8 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-
-
+const categoriesRoutes = require("./routes/categories");
+const accountsRoutes = require("./routes/accounts");
 const usersRoutes = require("./routes/users");
 const database = require("./config/database");
 const app = express();
@@ -12,6 +12,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/users", usersRoutes);
+app.use("/api/accounts", accountsRoutes);
+app.use("/api/categories", categoriesRoutes);
 
 app.get("/", (req, res) => {
     res.status(200).send("MoneyManager API is running!");
@@ -40,8 +42,8 @@ app.get("/api/test-db", (req, res) => {
     });
 });
 
-const PORT = process.env.APP_PORT || "localhost:3000";
+const PORT = process.env.APP_PORT;
 
 app.listen(PORT, () => {
-    console.log(`MoneyManager API running on port ${PORT}`);
+    console.log(`MoneyManager API running on port http://localhost:${PORT}`);
 });

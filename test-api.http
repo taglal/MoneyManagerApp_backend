@@ -1,0 +1,60 @@
+
+### REGISZTRÁCIÓ
+POST http://localhost:3000/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Enzo",
+    "email": "enzo@test.com",
+    "password": "test123",
+    "confirmPassword": "test123"
+}
+### BEJELENTKEZÉS
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+
+{
+    "email": "enzo@test.com",
+    "password": "test123"
+}
+
+### PROFIL LEKÉRÉSE
+GET http://localhost:3000/api/users/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+### BANKSZÁMLÁK LEKÉRÉSE
+GET http://localhost:3000/api/accounts
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+### BANKSZÁMLA LÉTREHOZÁSA
+POST http://localhost:3000/api/accounts
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+{
+    "name": "Fő bankszámla",
+    "account_type": "bank",
+    "balance": 150000,
+    "currency": "HUF"
+}
+
+### BANKSZÁMLA MÓDOSÍTÁSA
+PUT http://localhost:3000/api/accounts/1
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+{
+    "name": "Elsődleges bankszámla",
+    "account_type": "bank",
+    "balance": 200000,
+    "currency": "HUF"
+}
+
+### BANKSZÁMLA TÖRLÉSE
+DELETE http://localhost:3000/api/accounts/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+### KATEGÓRIÁK LEKÉRÉSE
+GET http://localhost:3000/api/categories
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
