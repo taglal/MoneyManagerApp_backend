@@ -178,3 +178,73 @@ Content-Type: application/json
 ### Tranzakció törlése
 DELETE http://localhost:3000/api/transactions/2
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+### Ismétlődő tranzakciók lekérése
+GET http://localhost:3000/api/recurring
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+### Havi fizetés létrehozása
+POST http://localhost:3000/api/recurring
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 1,
+    "type": "income",
+    "amount": 120000,
+    "note": "Havi fizetés",
+    "frequency": "monthly",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31"
+}
+
+### Ismétlődő tranzakció részletei
+GET http://localhost:3000/api/recurring/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+
+### Ismétlődő tranzakció szüneteltetése
+PATCH http://localhost:3000/api/recurring/1/status
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Content-Type: application/json
+
+{
+    "active": false
+}
+
+
+### Ismétlődő tranzakció aktiválása
+PATCH http://localhost:3000/api/recurring/1/status
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Content-Type: application/json
+
+{
+    "active": true
+}
+
+
+### Ismétlődő tranzakció módosítása
+PUT http://localhost:3000/api/recurring/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 1,
+    "type": "income",
+    "amount": 130000,
+    "note": "Módosított havi fizetés",
+    "frequency": "monthly",
+    "start_date": "2027-01-01",
+    "end_date": "2027-12-31"
+}
+
+### Ismétlődő tranzakció törlése
+DELETE http://localhost:3000/api/recurring/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+

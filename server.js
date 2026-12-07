@@ -9,7 +9,7 @@ const usersRoutes = require("./routes/users");
 const walletsRoutes = require("./routes/wallets");
 const categoriesRoutes = require("./routes/categories");
 const transactionsRoutes = require("./routes/transactions");
-
+const recurringRoutes = require("./routes/recurring");
 const app = express();
 
 // MIDDLEWARE
@@ -22,7 +22,7 @@ app.use("/api/users", usersRoutes);
 app.use("/api/wallets", walletsRoutes);
 app.use("/api/categories", categoriesRoutes);
 app.use("/api/transactions", transactionsRoutes);
-
+app.use("/api/recurring", recurringRoutes);
 // HOME
 app.get("/", (req, res) => {
     res.status(200).send("MoneyManager API is running!");
