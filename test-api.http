@@ -22,39 +22,159 @@ Content-Type: application/json
 GET http://localhost:3000/api/users/profile
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
 
-### BANKSZÁMLÁK LEKÉRÉSE
-GET http://localhost:3000/api/accounts
+### Pénztárcák lekérése
+GET http://localhost:3000/api/wallets
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
 
 
-### BANKSZÁMLA LÉTREHOZÁSA
-POST http://localhost:3000/api/accounts
+### Új pénztárca létrehozása
+POST http://localhost:3000/api/wallets
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
 
 {
-    "name": "Fő bankszámla",
-    "account_type": "bank",
-    "balance": 150000,
-    "currency": "HUF"
+    "name": "Készpénz",
+    "description": "Mindennapi készpénzes pénztárca",
+    "currency": "HUF",
+    "opening_balance": 50000
 }
 
-### BANKSZÁMLA MÓDOSÍTÁSA
-PUT http://localhost:3000/api/accounts/1
-Content-Type: application/json
+### Pénztárca részletei
+GET http://localhost:3000/api/wallets/2
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+### Pénztárca egyenlege
+GET http://localhost:3000/api/wallets/3/balance
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+### Pénztárca módosítása
+PUT http://localhost:3000/api/wallets/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Content-Type: application/json
 
 {
-    "name": "Elsődleges bankszámla",
-    "account_type": "bank",
-    "balance": 200000,
-    "currency": "HUF"
+    "name": "Készpénz - módosított",
+    "description": "Frissített pénztárca leírás",
+    "currency": "HUF",
+    "opening_balance": 60000
 }
 
-### BANKSZÁMLA TÖRLÉSE
-DELETE http://localhost:3000/api/accounts/1
+
+### Pénztárca törlése
+DELETE http://localhost:3000/api/wallets/2
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
 
 ### KATEGÓRIÁK LEKÉRÉSE
 GET http://localhost:3000/api/categories
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+### KATEGÓRIA LÉTREHOZÁSA
+POST http://localhost:3000/api/categories
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+{
+    "name": "Játékok",
+    "category_type": "expense",
+    "icon": "gamepad-2",
+    "color": "#9333EA"
+}
+
+### KATEGÓRIA MÓDOSÍTÁSA
+PUT http://localhost:3000/api/categories/10
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+{
+    "name": "PC játékok",
+    "category_type": "expense",
+    "icon": "gamepad-2",
+    "color": "#7C3AED"
+}
+
+### KATEGÓRIA TÖRLÉSE
+DELETE http://localhost:3000/api/categories/10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+
+### Tranzakciók lekérése
+GET http://localhost:3000/api/transactions
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+
+### Tesztpénztárca létrehozása
+POST http://localhost:3000/api/wallets
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Content-Type: application/json
+
+{
+    "name": "Teszt pénztárca",
+    "description": "Tranzakciók teszteléséhez",
+    "currency": "HUF",
+    "opening_balance": 50000
+}
+
+
+### Bevétel létrehozása
+POST http://localhost:3000/api/transactions
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 1,
+    "type": "income",
+    "amount": 100000,
+    "note": "Havi fizetés teszt",
+    "transaction_date": "2026-12-07"
+}
+
+
+### Kiadás létrehozása
+POST http://localhost:3000/api/transactions
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 4,
+    "type": "expense",
+    "amount": 10000,
+    "note": "Élelmiszer vásárlás teszt",
+    "transaction_date": "2026-12-07"
+}
+
+
+### Tranzakciók szűrése pénztárca szerint
+GET http://localhost:3000/api/transactions?wallet_id=3&page=1&limit=10
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+### Tranzakció részletei
+GET http://localhost:3000/api/transactions/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+
+
+### Tranzakció módosítása
+PUT http://localhost:3000/api/transactions/1
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 1,
+    "type": "income",
+    "amount": 120000,
+    "note": "Módosított havi fizetés",
+    "transaction_date": "2026-12-07"
+}
+
+
+### Tranzakció törlése
+DELETE http://localhost:3000/api/transactions/2
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
