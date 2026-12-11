@@ -151,4 +151,51 @@ router.get("/profile", auth, (req, res) => {
     });
 });
 
+// FELHASZNÁLÓI PROFIL MÓDOSÍTÁSA
+router.put("/profile", auth, (req, res) => {
+    const { name, email } = req.body;
+
+    if (!name || !email) {
+        return res.status(400).json({
+            message: "Name and email are required!"
+        });
+    }
+
+    const sql = `
+        UPDATE users
+        SET name = ?, email = ?
+        WHERE id = ?
+    `;
+
+    database.query(
+        sql,
+        [name, email, req.user.id],
+        (err, result) => {
+
+            if (err) {
+                if (err.code === "ER_DUP_ENTRY") {
+                    return res.status(409).json({
+                        message: "This email is already registered!"
+                    });
+                }
+
+                return res.status(500).json({
+                    message: "Profile update failed!",
+                    error: err.message
+                });
+            }
+
+            if (result.affectedRows === 0) {
+                return res.status(404).json({
+                    message: "User not found!"
+                });
+            }
+
+            res.status(200).json({
+                message: "Profile updated successfully!"
+            });
+        }
+    );
+});
+
 module.exports = router;

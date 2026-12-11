@@ -543,3 +543,186 @@ Content-Type: application/json
 DELETE http://localhost:3000/api/transfers/2
 Authorization: Bearer {{token}}
 
+### SIKERES ÁTVEZETÉS
+POST http://localhost:3000/api/transfers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "source_wallet_id": 3,
+    "target_wallet_id": 4,
+    "sent_amount": 10000,
+    "received_amount": 10000,
+    "transfer_date": "2026-12-11",
+    "note": "Sikeres átvezetés teszt"
+}
+
+### FORRÁSPÉNZTÁRCA EGYENLEGE
+GET http://localhost:3000/api/wallets/3/balance
+Authorization: Bearer {{token}}
+
+### CÉLPÉNZTÁRCA EGYENLEGE
+GET http://localhost:3000/api/wallets/4/balance
+Authorization: Bearer {{token}}
+
+### ÁTVEZETÉS TÖRLÉSE
+DELETE http://localhost:3000/api/transfers/3
+Authorization: Bearer {{token}}
+### FORRÁSPÉNZTÁRCA EGYENLEGE TÖRLÉS UTÁN
+GET http://localhost:3000/api/wallets/3/balance
+Authorization: Bearer {{token}}
+
+### CÉLPÉNZTÁRCA EGYENLEGE TÖRLÉS UTÁN
+GET http://localhost:3000/api/wallets/4/balance
+Authorization: Bearer {{token}}
+
+### MÁS FELHASZNÁLÓ ÁTVEZETÉSEINEK LEKÉRDEZÉSE
+GET http://localhost:3000/api/transfers
+Authorization: Bearer {{token2}}
+
+### ÚJ TESZT ÁTVEZETÉS
+POST http://localhost:3000/api/transfers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "source_wallet_id": 3,
+    "target_wallet_id": 4,
+    "sent_amount": 5000,
+    "received_amount": 5000,
+    "transfer_date": "2026-12-11",
+    "note": "Jogosultság teszt"
+}
+
+### MÁS FELHASZNÁLÓ ÁTVEZETÉSÉNEK TÖRLÉSE
+DELETE http://localhost:3000/api/transfers/4
+Authorization: Bearer {{token2}}
+
+### ELSŐ FELHASZNÁLÓ ÁTVEZETÉSEINEK LISTÁZÁSA
+GET http://localhost:3000/api/transfers
+Authorization: Bearer {{token}}
+
+### EUR PÉNZTÁRCA LÉTREHOZÁSA
+POST http://localhost:3000/api/wallets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Euró teszt",
+    "currency": "EUR",
+    "opening_balance": 0
+}
+
+### HUF -> EUR ÁTVEZETÉS
+POST http://localhost:3000/api/transfers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "source_wallet_id": 3,
+    "target_wallet_id": 6,
+    "sent_amount": 10000,
+    "received_amount": 25,
+    "transfer_date": "2026-12-11",
+    "note": "HUF EUR teszt"
+}
+
+### HUF PÉNZTÁRCA EGYENLEGE
+GET http://localhost:3000/api/wallets/3/balance
+Authorization: Bearer {{token}}
+
+### EUR PÉNZTÁRCA EGYENLEGE
+GET http://localhost:3000/api/wallets/6/balance
+Authorization: Bearer {{token}}
+
+### HUF -> EUR ÁTVEZETÉS TÖRLÉSE
+DELETE http://localhost:3000/api/transfers/5
+Authorization: Bearer {{token}}
+
+### HUF PÉNZTÁRCA
+GET http://localhost:3000/api/wallets/3/balance
+Authorization: Bearer {{token}}
+
+### EUR PÉNZTÁRCA
+GET http://localhost:3000/api/wallets/6/balance
+Authorization: Bearer {{token}}
+
+### PROFIL MÓDOSÍTÁSA
+PUT http://localhost:3000/api/users/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Enzo Teszt",
+    "email": "enzo@test.com"
+}
+
+### MÓDOSÍTOTT PROFIL LEKÉRDEZÉSE
+GET http://localhost:3000/api/users/profile
+Authorization: Bearer {{token}}
+
+### FOGLALT EMAIL TESZT
+PUT http://localhost:3000/api/users/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "name": "Enzo Teszt",
+    "email": "teszt2@test.com"
+}
+### HIBÁS JELSZÓ TESZT
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+
+{
+    "email": "enzo@test.com",
+    "password": "rosszjelszo"
+}
+### NEM LÉTEZŐ FELHASZNÁLÓ TESZT
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+
+{
+    "email": "nemletezo@test.com",
+    "password": "test123"
+}
+
+### HIÁNYZÓ LOGIN ADATOK
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+
+{
+    "email": "enzo@test.com",
+    "password": ""
+}
+
+### TÚL RÖVID JELSZÓ
+POST http://localhost:3000/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Teszt User",
+    "email": "rovidjelszo@test.com",
+    "password": "123",
+    "confirmPassword": "123"
+}
+### ELTÉRŐ JELSZAVAK
+POST http://localhost:3000/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Teszt User",
+    "email": "eltero@test.com",
+    "password": "test123",
+    "confirmPassword": "test456"
+}
+### DUPLIKÁLT REGISZTRÁCIÓ
+POST http://localhost:3000/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Másik Enzo",
+    "email": "enzo@test.com",
+    "password": "test123",
+    "confirmPassword": "test123"
+}
