@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: 127.0.0.1
--- Létrehozás ideje: 2026. Dec 07. 13:48
+-- Létrehozás ideje: 2026. Dec 11. 11:34
 -- Kiszolgáló verziója: 10.4.32-MariaDB
 -- PHP verzió: 8.2.12
 
@@ -112,6 +112,13 @@ CREATE TABLE `recurring_transactions` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
 
+--
+-- A tábla adatainak kiíratása `recurring_transactions`
+--
+
+INSERT INTO `recurring_transactions` (`id`, `user_id`, `wallet_id`, `category_id`, `type`, `amount`, `note`, `frequency`, `start_date`, `end_date`, `next_due`, `active`, `last_generated`, `created_at`, `updated_at`) VALUES
+(2, 1, 3, 1, 'income', 50000.00, 'Automatikus fizetés teszt', 'monthly', '2026-12-01', '2027-12-01', '2027-01-01', 1, '2026-12-01', '2026-12-11 09:24:38', '2026-12-11 10:28:16');
+
 -- --------------------------------------------------------
 
 --
@@ -150,6 +157,15 @@ CREATE TABLE `transactions` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
+
+--
+-- A tábla adatainak kiíratása `transactions`
+--
+
+INSERT INTO `transactions` (`id`, `user_id`, `wallet_id`, `category_id`, `recurring_id`, `amount`, `type`, `note`, `transaction_date`, `created_at`, `updated_at`) VALUES
+(1, 1, 3, 1, NULL, 120000.00, 'income', 'Módosított havi fizetés', '2026-12-07', '2026-12-07 13:01:26', '2026-12-07 13:03:50'),
+(3, 1, 3, 1, 2, 50000.00, 'income', 'Automatikus fizetés teszt', '2026-12-01', '2026-12-11 09:25:56', '2026-12-11 09:25:56'),
+(4, 1, 3, 1, 2, 50000.00, 'income', 'Automatikus fizetés teszt', '0000-00-00', '2026-12-11 10:24:26', '2026-12-11 10:24:26');
 
 -- --------------------------------------------------------
 
@@ -208,7 +224,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password_hash`, `created_at`, `updated_at`) VALUES
-(1, 'Enzo', 'enzo@test.com', '7288edd0fc3ffcbe93a0cf06e3568e28521687bc', '2026-12-07 12:05:31', '2026-12-07 12:05:31');
+(1, 'Enzo', 'enzo@test.com', '7288edd0fc3ffcbe93a0cf06e3568e28521687bc', '2026-12-07 12:05:31', '2026-12-07 12:05:31'),
+(4, 'Teszt Felhasználó 2', 'teszt2@test.com', '7288edd0fc3ffcbe93a0cf06e3568e28521687bc', '2026-12-11 10:19:30', '2026-12-11 10:19:30');
 
 -- --------------------------------------------------------
 
@@ -226,6 +243,15 @@ CREATE TABLE `wallets` (
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_hungarian_ci;
+
+--
+-- A tábla adatainak kiíratása `wallets`
+--
+
+INSERT INTO `wallets` (`id`, `user_id`, `name`, `description`, `opening_balance`, `currency`, `created_at`, `updated_at`) VALUES
+(3, 1, 'Teszt pénztárca', 'Tranzakciók teszteléséhez', 50000.00, 'HUF', '2026-12-07 12:59:46', '2026-12-07 12:59:46'),
+(4, 1, 'Teszt1', 'Tranzakciók teszteléséhez', 50000.00, 'HUF', '2026-12-11 10:02:42', '2026-12-11 10:02:42'),
+(5, 1, 'Teszt2', 'Tranzakciók teszteléséhez', 50000.00, 'HUF', '2026-12-11 10:02:47', '2026-12-11 10:02:47');
 
 --
 -- Indexek a kiírt táblákhoz
@@ -268,10 +294,10 @@ ALTER TABLE `savings_goals`
 --
 ALTER TABLE `transactions`
   ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_recurring_date` (`recurring_id`,`transaction_date`),
   ADD KEY `user_id` (`user_id`),
   ADD KEY `category_id` (`category_id`),
-  ADD KEY `fk_transactions_wallet` (`wallet_id`),
-  ADD KEY `fk_transactions_recurring` (`recurring_id`);
+  ADD KEY `fk_transactions_wallet` (`wallet_id`);
 
 --
 -- A tábla indexei `transfers`
@@ -316,7 +342,7 @@ ALTER TABLE `categories`
 -- AUTO_INCREMENT a táblához `recurring_transactions`
 --
 ALTER TABLE `recurring_transactions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT a táblához `savings_goals`
@@ -328,25 +354,25 @@ ALTER TABLE `savings_goals`
 -- AUTO_INCREMENT a táblához `transactions`
 --
 ALTER TABLE `transactions`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT a táblához `transfers`
 --
 ALTER TABLE `transfers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT a táblához `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT a táblához `wallets`
 --
 ALTER TABLE `wallets`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- Megkötések a kiírt táblákhoz

@@ -1,4 +1,6 @@
 
+@token = {{login.response.body.$.token}}
+
 ### REGISZTRÁCIÓ
 POST http://localhost:3000/api/users/register
 Content-Type: application/json
@@ -9,7 +11,9 @@ Content-Type: application/json
     "password": "test123",
     "confirmPassword": "test123"
 }
+
 ### BEJELENTKEZÉS
+# @name login
 POST http://localhost:3000/api/users/login
 Content-Type: application/json
 
@@ -18,18 +22,25 @@ Content-Type: application/json
     "password": "test123"
 }
 
+### TOKEN TESZT - BODY-BÓL
+POST http://localhost:3000/api/test-token
+Content-Type: application/json
+
+{
+    "token": "{{token}}"
+}
+
 ### PROFIL LEKÉRÉSE
 GET http://localhost:3000/api/users/profile
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-### Pénztárcák lekérése
+### PÉNZTÁRCÁK LEKÉRÉSE
 GET http://localhost:3000/api/wallets
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-### Új pénztárca létrehozása
+### ÚJ PÉNZTÁRCA LÉTREHOZÁSA
 POST http://localhost:3000/api/wallets
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -39,19 +50,17 @@ Content-Type: application/json
     "opening_balance": 50000
 }
 
-### Pénztárca részletei
+### PÉNZTÁRCA RÉSZLETEI
 GET http://localhost:3000/api/wallets/2
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-### Pénztárca egyenlege
+### PÉNZTÁRCA EGYENLEGE
 GET http://localhost:3000/api/wallets/3/balance
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-### Pénztárca módosítása
+### PÉNZTÁRCA MÓDOSÍTÁSA
 PUT http://localhost:3000/api/wallets/2
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -61,20 +70,18 @@ Content-Type: application/json
     "opening_balance": 60000
 }
 
-
-### Pénztárca törlése
+### PÉNZTÁRCA TÖRLÉSE
 DELETE http://localhost:3000/api/wallets/2
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
-
+Authorization: Bearer {{token}}
 
 ### KATEGÓRIÁK LEKÉRÉSE
 GET http://localhost:3000/api/categories
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
 ### KATEGÓRIA LÉTREHOZÁSA
 POST http://localhost:3000/api/categories
+Authorization: Bearer {{token}}
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
 
 {
     "name": "Játékok",
@@ -85,8 +92,8 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6I
 
 ### KATEGÓRIA MÓDOSÍTÁSA
 PUT http://localhost:3000/api/categories/10
+Authorization: Bearer {{token}}
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
 
 {
     "name": "PC játékok",
@@ -97,32 +104,27 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6I
 
 ### KATEGÓRIA TÖRLÉSE
 DELETE http://localhost:3000/api/categories/10
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-
-### Tranzakciók lekérése
+### TRANZAKCIÓK LEKÉRÉSE
 GET http://localhost:3000/api/transactions
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-
-### Tesztpénztárca létrehozása
+### TESZTPÉNZTÁRCA LÉTREHOZÁSA
 POST http://localhost:3000/api/wallets
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
-    "name": "Teszt pénztárca",
+    "name": "Teszt2",
     "description": "Tranzakciók teszteléséhez",
     "currency": "HUF",
     "opening_balance": 50000
 }
 
-
-### Bevétel létrehozása
+### BEVÉTEL LÉTREHOZÁSA
 POST http://localhost:3000/api/transactions
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -134,10 +136,9 @@ Content-Type: application/json
     "transaction_date": "2026-12-07"
 }
 
-
-### Kiadás létrehozása
+### KIADÁS LÉTREHOZÁSA
 POST http://localhost:3000/api/transactions
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -149,20 +150,17 @@ Content-Type: application/json
     "transaction_date": "2026-12-07"
 }
 
-
-### Tranzakciók szűrése pénztárca szerint
+### TRANZAKCIÓK SZŰRÉSE PÉNZTÁRCA SZERINT
 GET http://localhost:3000/api/transactions?wallet_id=3&page=1&limit=10
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-### Tranzakció részletei
+### TRANZAKCIÓ RÉSZLETEI
 GET http://localhost:3000/api/transactions/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-### Tranzakció módosítása
+### TRANZAKCIÓ MÓDOSÍTÁSA
 PUT http://localhost:3000/api/transactions/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -174,20 +172,17 @@ Content-Type: application/json
     "transaction_date": "2026-12-07"
 }
 
-
-### Tranzakció törlése
+### TRANZAKCIÓ TÖRLÉSE
 DELETE http://localhost:3000/api/transactions/2
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-### Ismétlődő tranzakciók lekérése
+### ISMÉTLŐDŐ TRANZAKCIÓK LEKÉRÉSE
 GET http://localhost:3000/api/recurring
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-### Havi fizetés létrehozása
+### HAVI FIZETÉS LÉTREHOZÁSA
 POST http://localhost:3000/api/recurring
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -201,35 +196,31 @@ Content-Type: application/json
     "end_date": "2027-12-31"
 }
 
-### Ismétlődő tranzakció részletei
+### ISMÉTLŐDŐ TRANZAKCIÓ RÉSZLETEI
 GET http://localhost:3000/api/recurring/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
-
-
-### Ismétlődő tranzakció szüneteltetése
+### ISMÉTLŐDŐ TRANZAKCIÓ SZÜNETELTETÉSE
 PATCH http://localhost:3000/api/recurring/1/status
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
     "active": false
 }
 
-
-### Ismétlődő tranzakció aktiválása
+### ISMÉTLŐDŐ TRANZAKCIÓ AKTIVÁLÁSA
 PATCH http://localhost:3000/api/recurring/1/status
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
     "active": true
 }
 
-
-### Ismétlődő tranzakció módosítása
+### ISMÉTLŐDŐ TRANZAKCIÓ MÓDOSÍTÁSA
 PUT http://localhost:3000/api/recurring/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -243,8 +234,312 @@ Content-Type: application/json
     "end_date": "2027-12-31"
 }
 
-### Ismétlődő tranzakció törlése
+### ISMÉTLŐDŐ TRANZAKCIÓ TÖRLÉSE
 DELETE http://localhost:3000/api/recurring/1
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwibmFtZSI6IkVuem8iLCJlbWFpbCI6ImVuem9AdGVzdC5jb20iLCJpYXQiOjE3OTY2NDU1MTQsImV4cCI6MTc5NjczMTkxNH0.WwQk_gG2qgQYL1dqvwNlBS7lX8HXIhbtI3Wk0clneIo
+Authorization: Bearer {{token}}
 
+### ESEDÉKES ISMÉTLŐDŐ TRANZAKCIÓK GENERÁLÁSA
+POST http://localhost:3000/api/recurring/generate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### ISMÉTLŐDŐ BEVÉTEL LÉTREHOZÁSA
+POST http://localhost:3000/api/recurring
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 1,
+    "type": "income",
+    "amount": 50000,
+    "note": "Automatikus fizetés teszt",
+    "frequency": "monthly",
+    "start_date": "2026-12-01",
+    "end_date": "2027-12-01"
+}
+
+### ISMÉTLŐDŐ TRANZAKCIÓK GENERÁLÁSA
+POST http://localhost:3000/api/recurring/generate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### TRANZAKCIÓK LEKÉRÉSE
+GET http://localhost:3000/api/transactions
+Authorization: Bearer {{token}}
+
+### PÉNZTÁRCA EGYENLEGÉNEK ELLENŐRZÉSE
+GET http://localhost:3000/api/wallets/3/balance
+Authorization: Bearer {{token}}
+
+
+### ÁTUTALÁSOK LISTÁZÁSA
+GET http://localhost:3000/api/transfers
+Authorization: Bearer {{token}}
+
+
+### ÚJ ÁTUTALÁS LÉTREHOZÁSA
+POST http://localhost:3000/api/transfers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "source_wallet_id": 4,
+    "target_wallet_id": 5,
+    "sent_amount": 10000,
+    "received_amount": 10000,
+    "transfer_date": "2026-12-11",
+    "note": "Teszt átvezetés"
+}
+
+
+### ÁTUTALÁSOK LISTÁZÁSA - ELLENŐRZÉS
+GET http://localhost:3000/api/transfers
+Authorization: Bearer {{token}}
+
+
+### ÁTUTALÁS TÖRLÉSE
+DELETE http://localhost:3000/api/transfers/1
+Authorization: Bearer {{token}}
+
+
+### SUMMARY STATISTICS
+GET http://localhost:3000/api/statistics/summary
+Authorization: Bearer {{token}}
+
+### MONTHLY STATISTICS
+GET http://localhost:3000/api/statistics/monthly
+Authorization: Bearer {{token}}
+
+### CATEGORY STATISTICS
+GET http://localhost:3000/api/statistics/categories
+Authorization: Bearer {{token}}
+
+### BALANCE HISTORY
+GET http://localhost:3000/api/statistics/balance-history
+Authorization: Bearer {{token}}
+
+### WALLET STATISTICS
+GET http://localhost:3000/api/statistics/wallets
+Authorization: Bearer {{token}}
+
+### TOP EXPENSES
+GET http://localhost:3000/api/statistics/top-expenses
+Authorization: Bearer {{token}}
+
+### CALENDAR
+GET http://localhost:3000/api/calendar?start=2026-12-01&end=2026-12-31
+Authorization: Bearer {{token}}
+
+### CALENDAR - WALLET FILTER
+GET http://localhost:3000/api/calendar?start=2026-12-01&end=2026-12-31&wallet_id=3
+Authorization: Bearer {{token}}
+
+### CALENDAR - INVALID REQUEST
+GET http://localhost:3000/api/calendar
+Authorization: Bearer {{token}}
+
+### AUTH TEST - MISSING TOKEN
+GET http://localhost:3000/api/wallets
+
+### AUTH TEST - INVALID TOKEN
+GET http://localhost:3000/api/wallets
+Authorization: Bearer hibas_token_123
+
+### REGISTER SECOND USER
+POST http://localhost:3000/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Teszt Felhasználó 2",
+    "email": "teszt2@test.com",
+    "password": "test123"
+}
+### REGISTER SECOND USER
+POST http://localhost:3000/api/users/register
+Content-Type: application/json
+
+{
+    "name": "Teszt Felhasználó 2",
+    "email": "teszt2@test.com",
+    "password": "test123",
+    "confirmPassword": "test123"
+}
+
+### LOGIN SECOND USER
+# @name login2
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+
+{
+    "email": "teszt2@test.com",
+    "password": "test123"
+}
+
+### AUTH TEST - ACCESS OTHER USER WALLET
+GET http://localhost:3000/api/wallets/3
+Authorization: Bearer {{token2}}
+
+@token2 = {{login2.response.body.$.token}}
+
+### LOGIN SECOND USER
+# @name login2
+POST http://localhost:3000/api/users/login
+Content-Type: application/json
+
+{
+    "email": "teszt2@test.com",
+    "password": "test123"
+}
+### AUTH TEST - ACCESS OTHER USER TRANSACTION
+GET http://localhost:3000/api/transactions/1
+Authorization: Bearer {{token2}}
+
+### AUTH TEST - UPDATE OTHER USER WALLET
+### AUTH TEST - UPDATE OTHER USER WALLET
+PUT http://localhost:3000/api/wallets/3
+Authorization: Bearer {{token2}}
+Content-Type: application/json
+
+{
+    "name": "Feltört pénztárca",
+    "currency": "HUF",
+    "opening_balance": 999999
+}
+
+### TRANSACTION TEST - INVALID WALLET ID
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 99999,
+    "category_id": 1,
+    "type": "income",
+    "amount": 10000,
+    "note": "Hibás pénztárca teszt",
+    "transaction_date": "2026-12-11"
+}
+
+### TRANSACTION TEST - INVALID CATEGORY ID
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 99999,
+    "type": "income",
+    "amount": 10000,
+    "note": "Hibás kategória teszt",
+    "transaction_date": "2026-12-11"
+}
+
+### TRANSACTION TEST - NEGATIVE AMOUNT
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 1,
+    "type": "income",
+    "amount": -10000,
+    "note": "Negatív összeg teszt",
+    "transaction_date": "2026-12-11"
+}
+
+### TRANSACTION TEST - INVALID TYPE
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 1,
+    "type": "unknown",
+    "amount": 10000,
+    "note": "Hibás típus teszt",
+    "transaction_date": "2026-12-11"
+}
+
+### TRANSACTION TEST - MISSING FIELDS
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "type": "income"
+}
+### TRANSACTION TEST - INVALID DATE
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 1,
+    "type": "income",
+    "amount": 10000,
+    "note": "Hibás dátum teszt",
+    "transaction_date": "2026-99-99"
+}
+### TRANSACTION TEST - CATEGORY TYPE MISMATCH
+POST http://localhost:3000/api/transactions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "wallet_id": 3,
+    "category_id": 4,
+    "type": "income",
+    "amount": 10000,
+    "note": "Kategória típus eltérés teszt",
+    "transaction_date": "2026-12-11"
+}
+### RECURRING TEST - DUPLICATE GENERATION
+POST http://localhost:3000/api/recurring/generate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### CHECK RECURRING TRANSACTIONS
+GET http://localhost:3000/api/recurring
+Authorization: Bearer {{token}}
+
+### RECURRING DUPLICATE TEST
+POST http://localhost:3000/api/recurring/generate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### TRANSFER TEST - SAME WALLET
+POST http://localhost:3000/api/transfers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "source_wallet_id": 3,
+    "target_wallet_id": 3,
+    "sent_amount": 10000,
+    "received_amount": 10000,
+    "transfer_date": "2026-12-11",
+    "note": "Azonos pénztárca teszt"
+}
+### TRANSFER TEST - INSUFFICIENT BALANCE
+POST http://localhost:3000/api/transfers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "source_wallet_id": 3,
+    "target_wallet_id": 4,
+    "sent_amount": 999999999,
+    "received_amount": 999999999,
+    "transfer_date": "2026-12-11",
+    "note": "Elégtelen egyenleg teszt"
+}
+
+### DELETE INVALID TEST TRANSFER
+DELETE http://localhost:3000/api/transfers/2
+Authorization: Bearer {{token}}
 

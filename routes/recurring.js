@@ -5,6 +5,57 @@ const router = express.Router();
 const database = require("../config/database");
 const auth = require("../middleware/auth");
 
+// KÖVETKEZŐ ESEDÉKESSÉG KISZÁMÍTÁSA
+function calculateNextDue(date, frequency) {
+    const nextDate = new Date(date + "T12:00:00");
+
+    if (frequency === "daily") {
+        nextDate.setDate(nextDate.getDate() + 1);
+    }
+
+    if (frequency === "weekly") {
+        nextDate.setDate(nextDate.getDate() + 7);
+    }
+
+    if (frequency === "monthly") {
+        const originalDay = nextDate.getDate();
+        nextDate.setDate(1);
+        nextDate.setMonth(nextDate.getMonth() + 1);
+
+        const lastDay = new Date(
+            nextDate.getFullYear(),
+            nextDate.getMonth() + 1,
+            0
+        ).getDate();
+
+        nextDate.setDate(Math.min(originalDay, lastDay));
+    }
+
+    if (frequency === "yearly") {
+        const month = nextDate.getMonth();
+        const day = nextDate.getDate();
+
+        nextDate.setDate(1);
+        nextDate.setFullYear(nextDate.getFullYear() + 1);
+        nextDate.setMonth(month);
+
+        const lastDay = new Date(
+            nextDate.getFullYear(),
+            month + 1,
+            0
+        ).getDate();
+
+        nextDate.setDate(Math.min(day, lastDay));
+    }
+
+    return [
+        nextDate.getFullYear(),
+        String(nextDate.getMonth() + 1).padStart(2, "0"),
+        String(nextDate.getDate()).padStart(2, "0")
+    ].join("-");
+}
+
+
 // ISMÉTLŐDŐ TRANZAKCIÓK LEKÉRÉSE
 router.get("/", auth, (req, res) => {
     const sql = `
@@ -27,6 +78,168 @@ router.get("/", auth, (req, res) => {
             recurringTransactions: result
         });
     });
+});
+
+
+// AUTOMATIKUS ESEDÉKES TRANZAKCIÓGENERÁLÁS
+router.post("/generate", auth, (req, res) => {
+    const today = new Date().toISOString().slice(0, 10);
+
+    database.query(
+        `
+SELECT
+    id,
+    user_id,
+    wallet_id,
+    category_id,
+    type,
+    amount,
+    note,
+    frequency,
+    DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
+    DATE_FORMAT(end_date, '%Y-%m-%d') AS end_date,
+    DATE_FORMAT(next_due, '%Y-%m-%d') AS next_due,
+    active,
+    DATE_FORMAT(last_generated, '%Y-%m-%d') AS last_generated
+    FROM recurring_transactions
+    WHERE user_id = ?
+    AND active = 1
+    AND next_due <= ?
+    ORDER BY next_due ASC
+        `,
+        [req.user.id, today],
+        (err, recurringList) => {
+            if (err) {
+                return res.status(500).json({
+                    message: "Recurring transactions loading failed!",
+                    error: err.message
+                });
+            }
+
+            let index = 0;
+            let generated = 0;
+            let skipped = 0;
+
+            const processNext = () => {
+                if (index >= recurringList.length) {
+                    return res.status(200).json({
+                        message: "Recurring transaction generation completed!",
+                        generated,
+                        skipped
+                    });
+                }
+
+                const recurring = recurringList[index++];
+
+                if (
+                    recurring.end_date &&
+                    recurring.next_due > recurring.end_date
+                ) {
+                    return database.query(
+                        `
+                            UPDATE recurring_transactions
+                            SET active = 0
+                            WHERE id = ? AND user_id = ?
+                        `,
+                        [recurring.id, req.user.id],
+                        (updateError) => {
+                            if (updateError) {
+                                return res.status(500).json({
+                                    message: "Recurring transaction update failed!",
+                                    error: updateError.message
+                                });
+                            }
+
+                            skipped++;
+                            processNext();
+                        }
+                    );
+                }
+
+                const insertSql = `
+                    INSERT IGNORE INTO transactions
+                    (
+                        user_id,
+                        wallet_id,
+                        category_id,
+                        recurring_id,
+                        amount,
+                        type,
+                        note,
+                        transaction_date
+                    )
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                `;
+
+                database.query(
+                    insertSql,
+                    [
+                        recurring.user_id,
+                        recurring.wallet_id,
+                        recurring.category_id,
+                        recurring.id,
+                        recurring.amount,
+                        recurring.type,
+                        recurring.note,
+                        recurring.next_due
+                    ],
+                    (insertError, result) => {
+                        if (insertError) {
+                            return res.status(500).json({
+                                message: "Transaction generation failed!",
+                                error: insertError.message
+                            });
+                        }
+
+                        if (result.affectedRows === 1) {
+                            generated++;
+                        } else {
+                            skipped++;
+                        }
+
+                        const nextDue = calculateNextDue(
+                            recurring.next_due,
+                            recurring.frequency
+                        );
+
+                        const shouldDeactivate =
+                            recurring.end_date &&
+                            nextDue > recurring.end_date;
+
+                        database.query(
+                            `
+                                UPDATE recurring_transactions
+                                SET
+                                    last_generated = ?,
+                                    next_due = ?,
+                                    active = ?
+                                WHERE id = ? AND user_id = ?
+                            `,
+                            [
+                                recurring.next_due,
+                                nextDue,
+                                shouldDeactivate ? 0 : 1,
+                                recurring.id,
+                                req.user.id
+                            ],
+                            (updateError) => {
+                                if (updateError) {
+                                    return res.status(500).json({
+                                        message: "Recurring transaction update failed!",
+                                        error: updateError.message
+                                    });
+                                }
+
+                                processNext();
+                            }
+                        );
+                    }
+                );
+            };
+
+            processNext();
+        }
+    );
 });
 
 
@@ -88,7 +301,6 @@ router.post("/", auth, (req, res) => {
         });
     }
 
-    // PÉNZTÁRCA ELLENŐRZÉSE
     database.query(
         "SELECT id FROM wallets WHERE id = ? AND user_id = ?",
         [wallet_id, req.user.id],
@@ -106,30 +318,27 @@ router.post("/", auth, (req, res) => {
                 });
             }
 
-            // KATEGÓRIA ELLENŐRZÉSE
             const validateCategory = (callback) => {
                 if (!category_id) {
                     return callback(null);
                 }
 
-                const categorySql = `
-                    SELECT id, category_type
-                    FROM categories
-                    WHERE id = ?
-                    AND (user_id = ? OR user_id IS NULL)
-                `;
-
                 database.query(
-                    categorySql,
+                    `
+                        SELECT id, category_type
+                        FROM categories
+                        WHERE id = ?
+                        AND (user_id = ? OR user_id IS NULL)
+                    `,
                     [category_id, req.user.id],
-                    (err, categoryResult) => {
+                    (err, result) => {
                         if (err) {
                             return callback(err);
                         }
 
                         if (
-                            categoryResult.length === 0 ||
-                            categoryResult[0].category_type !== type
+                            result.length === 0 ||
+                            result[0].category_type !== type
                         ) {
                             return callback("INVALID_CATEGORY");
                         }
@@ -153,25 +362,16 @@ router.post("/", auth, (req, res) => {
                     });
                 }
 
-                const sql = `
-                    INSERT INTO recurring_transactions
-                    (
-                        user_id,
-                        wallet_id,
-                        category_id,
-                        type,
-                        amount,
-                        note,
-                        frequency,
-                        start_date,
-                        end_date,
-                        next_due
-                    )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                `;
-
                 database.query(
-                    sql,
+                    `
+                        INSERT INTO recurring_transactions
+                        (
+                            user_id, wallet_id, category_id,
+                            type, amount, note, frequency,
+                            start_date, end_date, next_due
+                        )
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    `,
                     [
                         req.user.id,
                         wallet_id,
@@ -206,14 +406,12 @@ router.post("/", auth, (req, res) => {
 
 // ISMÉTLŐDŐ TRANZAKCIÓ RÉSZLETEI
 router.get("/:id", auth, (req, res) => {
-    const sql = `
-        SELECT *
-        FROM recurring_transactions
-        WHERE id = ? AND user_id = ?
-    `;
-
     database.query(
-        sql,
+        `
+            SELECT *
+            FROM recurring_transactions
+            WHERE id = ? AND user_id = ?
+        `,
         [req.params.id, req.user.id],
         (err, result) => {
             if (err) {
@@ -320,23 +518,21 @@ router.put("/:id", auth, (req, res) => {
                     }
 
                     const updateRecurring = () => {
-                        const sql = `
-                            UPDATE recurring_transactions
-                            SET
-                                wallet_id = ?,
-                                category_id = ?,
-                                type = ?,
-                                amount = ?,
-                                note = ?,
-                                frequency = ?,
-                                start_date = ?,
-                                end_date = ?,
-                                next_due = ?
-                            WHERE id = ? AND user_id = ?
-                        `;
-
                         database.query(
-                            sql,
+                            `
+                                UPDATE recurring_transactions
+                                SET
+                                    wallet_id = ?,
+                                    category_id = ?,
+                                    type = ?,
+                                    amount = ?,
+                                    note = ?,
+                                    frequency = ?,
+                                    start_date = ?,
+                                    end_date = ?,
+                                    next_due = ?
+                                WHERE id = ? AND user_id = ?
+                            `,
                             [
                                 wallet_id,
                                 category_id || null,
@@ -378,7 +574,7 @@ router.put("/:id", auth, (req, res) => {
                             AND category_type = ?
                         `,
                         [category_id, req.user.id, type],
-                        (err, categoryResult) => {
+                        (err, result) => {
                             if (err) {
                                 return res.status(500).json({
                                     message: "Category validation failed!",
@@ -386,7 +582,7 @@ router.put("/:id", auth, (req, res) => {
                                 });
                             }
 
-                            if (categoryResult.length === 0) {
+                            if (result.length === 0) {
                                 return res.status(400).json({
                                     message: "Invalid category or category type!"
                                 });
